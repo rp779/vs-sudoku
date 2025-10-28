@@ -1,0 +1,85 @@
+{
+  "name": "vscode-sudoku-sidebar",
+  "displayName": "Sudoku Sidebar",
+  "description": "Play Sudoku in VS Code sidebar",
+  "version": "1.0.0",
+  "publisher": "your-publisher-name",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:sudoku.view"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "sudoku",
+          "title": "Sudoku",
+          "icon": "resources/icon-dark.svg"
+        }
+      ]
+    },
+    "views": {
+      "sudoku": [
+        {
+          "id": "sudoku.view",
+          "name": "Mini Sudoku",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "sudoku.newGame",
+        "title": "New Game",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "sudoku.check",
+        "title": "Check",
+        "icon": "$(check)"
+      },
+      {
+        "command": "sudoku.clearCell",
+        "title": "Clear Cell",
+        "icon": "$(clear-all)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "sudoku.newGame",
+          "when": "view == sudoku.view",
+          "group": "navigation@1"
+        },
+        {
+          "command": "sudoku.check",
+          "when": "view == sudoku.view",
+          "group": "navigation@2"
+        },
+        {
+          "command": "sudoku.clearCell",
+          "when": "view == sudoku.view",
+          "group": "navigation@3"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.70.0",
+    "typescript": "^5.0.0"
+  }
+}
+
